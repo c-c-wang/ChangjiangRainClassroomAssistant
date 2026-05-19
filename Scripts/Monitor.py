@@ -11,9 +11,10 @@ def monitor(main_ui):
         # 作为回调函数传入start_lesson
         if lesson_obj in on_lesson_list:
             on_lesson_list.remove(lesson_obj)
-        if hasattr(main_ui, "unregister_active_lesson"):
+        unregister_cb = getattr(main_ui, "unregister_active_lesson", None)
+        if callable(unregister_cb):
             try:
-                main_ui.unregister_active_lesson(lesson_obj)
+                unregister_cb(lesson_obj)
             except Exception:
                 pass
 
@@ -110,9 +111,10 @@ def monitor(main_ui):
                 continue
 
             lesson_obj = Lesson(lessionid,lessonname,classroomid,main_ui)
-            if hasattr(main_ui, "register_active_lesson"):
+            register_cb = getattr(main_ui, "register_active_lesson", None)
+            if callable(register_cb):
                 try:
-                    main_ui.register_active_lesson(lesson_obj)
+                    register_cb(lesson_obj)
                 except Exception:
                     pass
             thread = threading.Thread(target=lesson_obj.start_lesson,args=(del_onclass,),daemon=True)
@@ -120,7 +122,7 @@ def monitor(main_ui):
             meg = "检测到课程%s正在上课，已加入监听列表" % lessonname
             main_ui.add_message_signal.emit(meg,7)
             on_lesson_list.append(lesson_obj)
-        
+
         # for lesson in lesson_list_old:
         #     lessionid = lesson["lesson_id"]
         #     lessonname = lesson["classroom"]["name"]

@@ -11,13 +11,14 @@
 from PyQt5 import QtCore, QtGui, QtWidgets
 from UI.Login import Login_Ui
 from UI.Config import Config_Ui
+from UI.ProblemReview import ProblemReviewDialog
 from Scripts.Utils import *
 from Scripts.Monitor import monitor
 import os
 import json
 import datetime
 import threading
-    
+
 class MainWindow_Ui(QtCore.QObject):
     # 需要建立信号槽，解决无法在线程中修改UI值问题
     add_message_signal = QtCore.pyqtSignal(str,int)
@@ -33,6 +34,9 @@ class MainWindow_Ui(QtCore.QObject):
         self.schedule_start_time = None
         self.schedule_end_time = None
         self.schedule_start_triggered = False
+        self.active_lessons = []
+        self.active_lessons_lock = threading.Lock()
+        self.last_review_lesson_id = ""
         self.schedule_timer = QtCore.QTimer()
         self.schedule_timer.setInterval(1000)
         self.schedule_timer.timeout.connect(self.check_schedule_task)
@@ -110,11 +114,19 @@ class MainWindow_Ui(QtCore.QObject):
         self.schedule_btn.setStyleSheet("background-color: rgb(255, 255, 255);")
         self.schedule_btn.setObjectName("schedule_btn")
         self.horizontalLayout_3.addWidget(self.schedule_btn)
+        self.review_btn = QtWidgets.QPushButton(self.Menu)
+        self.review_btn.setMaximumSize(QtCore.QSize(120, 400))
+        self.review_btn.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.review_btn.setAutoFillBackground(False)
+        self.review_btn.setStyleSheet("background-color: rgb(255, 255, 255);")
+        self.review_btn.setObjectName("review_btn")
+        self.horizontalLayout_3.addWidget(self.review_btn)
         self.horizontalLayout_3.setStretch(2, 1)
         self.horizontalLayout_3.setStretch(4, 1)
         self.horizontalLayout_3.setStretch(5, 1)
         self.horizontalLayout_3.setStretch(6, 1)
         self.horizontalLayout_3.setStretch(7, 1)
+        self.horizontalLayout_3.setStretch(8, 1)
         self.verticalLayout.addWidget(self.Menu)
         self.Table = QtWidgets.QGroupBox(self.Window)
         self.Table.setStyleSheet("color: rgb(209, 209, 209);\n"
@@ -196,6 +208,7 @@ class MainWindow_Ui(QtCore.QObject):
         self.login_btn.clicked.connect(self.show_login)
         self.active_btn.clicked.connect(self.active_clicked)
         self.schedule_btn.clicked.connect(self.show_schedule_dialog)
+        self.review_btn.clicked.connect(self.show_problem_review)
         self.server_select.currentIndexChanged.connect(self.on_server_changed)
 
         # 绑定信号槽
@@ -233,6 +246,7 @@ class MainWindow_Ui(QtCore.QObject):
         self.login_btn.setText(_translate("MainWindow", "登录"))
         self.config_btn.setText(_translate("MainWindow", "配置"))
         self.schedule_btn.setText(_translate("MainWindow", "定时任务"))
+        self.review_btn.setText(_translate("MainWindow", "题目审阅"))
         self.Table.setTitle(_translate("MainWindow", "监听列表"))
         self.Output.setTitle(_translate("MainWindow", "信息"))
         self.PPTPreview.setTitle(_translate("MainWindow", "当前PPT"))
@@ -320,7 +334,7 @@ class MainWindow_Ui(QtCore.QObject):
 
         self.add_message_signal.emit("登录失败，请点击“登录”重试",0)
         return False
-        
+
     def check_config(self, dir_route, config_route):
         # 检查配置文件
         # 检查目录是否存在
@@ -406,7 +420,7 @@ class MainWindow_Ui(QtCore.QObject):
             return False,user_info
         except Exception:
             return False, {}
-            
+
     def add_message(self, message, type=0):
         # 新增输出信息，并尝试语音播报
         time = datetime.datetime.now().strftime("[%Y-%m-%d %H:%M:%S] ")
@@ -427,6 +441,42 @@ class MainWindow_Ui(QtCore.QObject):
 
         self.ppt_image_label.setPixmap(QtGui.QPixmap())
         self.ppt_image_label.setText("暂无PPT图片")
+
+    def register_active_lesson(self, lesson):
+        if lesson is None:
+            return
+        with self.active_lessons_lock:
+            exists = any(
+                item.lessonid == lesson.lessonid and item.classroomid == lesson.classroomid
+                for item in self.active_lessons
+            )
+            if not exists:
+                self.active_lessons.append(lesson)
+        self.last_review_lesson_id = str(lesson.lessonid)
+
+    def unregister_active_lesson(self, lesson):
+        if lesson is None:
+            return
+        with self.active_lessons_lock:
+            self.active_lessons = [
+                item for item in self.active_lessons
+                if not (item.lessonid == lesson.lessonid and item.classroomid == lesson.classroomid)
+            ]
+            if self.last_review_lesson_id == str(lesson.lessonid):
+                self.last_review_lesson_id = str(self.active_lessons[-1].lessonid) if self.active_lessons else ""
+
+    def get_active_lessons(self):
+        with self.active_lessons_lock:
+            return list(self.active_lessons)
+
+    def show_problem_review(self):
+        lessons = self.get_active_lessons()
+        if not lessons:
+            QtWidgets.QMessageBox.information(None, "提示", "当前没有正在监听的课程")
+            return
+
+        dialog = ProblemReviewDialog(lessons, parent=self.Window, selected_lesson_id=self.last_review_lesson_id)
+        dialog.exec_()
 
     def format_schedule_time(self, dt):
         return dt.strftime("%Y-%m-%d %H:%M:%S")
@@ -590,7 +640,7 @@ class MainWindow_Ui(QtCore.QObject):
         self.is_active = True
         self.active_btn.setText("停止监听")
         self.add_message_signal.emit("启动成功",0)
-    
+
     def deactive(self):
         # 停止
         self.active_btn.setText("停止中...")

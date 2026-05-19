@@ -140,10 +140,34 @@ class Config_Ui(object):
         self.label_3 = QtWidgets.QLabel(self.when_answer_on)
         self.label_3.setObjectName("label_3")
         self.verticalLayout_8.addWidget(self.label_3)
+        self.delay_time_radio_0 = QtWidgets.QRadioButton(self.when_answer_on)
+        self.delay_time_radio_0.setObjectName("delay_time_radio_0")
+        self.verticalLayout_8.addWidget(self.delay_time_radio_0)
         self.delay_time_radio_1 = QtWidgets.QRadioButton(self.when_answer_on)
         self.delay_time_radio_1.setChecked(True)
         self.delay_time_radio_1.setObjectName("delay_time_radio_1")
         self.verticalLayout_8.addWidget(self.delay_time_radio_1)
+        self.when_delay_time_1 = QtWidgets.QWidget(self.when_answer_on)
+        self.when_delay_time_1.setEnabled(True)
+        self.when_delay_time_1.setObjectName("when_delay_time_1")
+        self.horizontalLayout_delay_1 = QtWidgets.QHBoxLayout(self.when_delay_time_1)
+        self.horizontalLayout_delay_1.setContentsMargins(0, 0, 0, 3)
+        self.horizontalLayout_delay_1.setObjectName("horizontalLayout_delay_1")
+        self.delay_time_1_min_input = QtWidgets.QSpinBox(self.when_delay_time_1)
+        self.delay_time_1_min_input.setRange(0, 600)
+        self.delay_time_1_min_input.setProperty("value", 5)
+        self.delay_time_1_min_input.setObjectName("delay_time_1_min_input")
+        self.horizontalLayout_delay_1.addWidget(self.delay_time_1_min_input)
+        self.delay_time_1_dash = QtWidgets.QLabel(self.when_delay_time_1)
+        self.delay_time_1_dash.setAlignment(QtCore.Qt.AlignCenter)
+        self.delay_time_1_dash.setObjectName("delay_time_1_dash")
+        self.horizontalLayout_delay_1.addWidget(self.delay_time_1_dash)
+        self.delay_time_1_max_input = QtWidgets.QSpinBox(self.when_delay_time_1)
+        self.delay_time_1_max_input.setRange(0, 600)
+        self.delay_time_1_max_input.setProperty("value", 20)
+        self.delay_time_1_max_input.setObjectName("delay_time_1_max_input")
+        self.horizontalLayout_delay_1.addWidget(self.delay_time_1_max_input)
+        self.verticalLayout_8.addWidget(self.when_delay_time_1)
         self.delay_time_radio_2 = QtWidgets.QRadioButton(self.when_answer_on)
         self.delay_time_radio_2.setObjectName("delay_time_radio_2")
         self.verticalLayout_8.addWidget(self.delay_time_radio_2)
@@ -163,12 +187,12 @@ class Config_Ui(object):
         self.verticalLayout_8.addWidget(self.when_delay_time_2)
         self.verticalLayout_5.addWidget(self.when_answer_on)
         self.verticalLayout_12.addWidget(self.answer_config)
-        
+
         self.llm_config_group = QtWidgets.QGroupBox(self.scrollAreaWidgetContents)
         self.llm_config_group.setObjectName("llm_config_group")
         self.verticalLayout_llm = QtWidgets.QVBoxLayout(self.llm_config_group)
         self.verticalLayout_llm.setObjectName("verticalLayout_llm")
-        
+
         self.llm_api_key_label = QtWidgets.QLabel(self.llm_config_group)
         self.llm_api_key_label.setObjectName("llm_api_key_label")
         self.verticalLayout_llm.addWidget(self.llm_api_key_label)
@@ -176,14 +200,14 @@ class Config_Ui(object):
         self.llm_api_key.setObjectName("llm_api_key")
         self.llm_api_key.setEchoMode(QtWidgets.QLineEdit.Password)
         self.verticalLayout_llm.addWidget(self.llm_api_key)
-        
+
         self.llm_base_url_label = QtWidgets.QLabel(self.llm_config_group)
         self.llm_base_url_label.setObjectName("llm_base_url_label")
         self.verticalLayout_llm.addWidget(self.llm_base_url_label)
         self.llm_base_url = QtWidgets.QLineEdit(self.llm_config_group)
         self.llm_base_url.setObjectName("llm_base_url")
         self.verticalLayout_llm.addWidget(self.llm_base_url)
-        
+
         self.llm_thinking_model_label = QtWidgets.QLabel(self.llm_config_group)
         self.llm_thinking_model_label.setObjectName("llm_thinking_model_label")
         self.verticalLayout_llm.addWidget(self.llm_thinking_model_label)
@@ -224,22 +248,22 @@ class Config_Ui(object):
         self.test_llm_btn = QtWidgets.QPushButton(self.llm_config_group)
         self.test_llm_btn.setObjectName("test_llm_btn")
         self.verticalLayout_llm.addWidget(self.test_llm_btn)
-        
+
         self.verticalLayout_12.addWidget(self.llm_config_group)
 
         self.other_config_group = QtWidgets.QGroupBox(self.scrollAreaWidgetContents)
         self.other_config_group.setObjectName("other_config_group")
         self.verticalLayout_other = QtWidgets.QVBoxLayout(self.other_config_group)
         self.verticalLayout_other.setObjectName("verticalLayout_other")
-        
+
         self.auto_save_ppt = QtWidgets.QCheckBox(self.other_config_group)
         self.auto_save_ppt.setObjectName("auto_save_ppt")
         self.verticalLayout_other.addWidget(self.auto_save_ppt)
-        
+
         self.enable_devtools = QtWidgets.QCheckBox(self.other_config_group)
         self.enable_devtools.setObjectName("enable_devtools")
         self.verticalLayout_other.addWidget(self.enable_devtools)
-        
+
         self.verticalLayout_12.addWidget(self.other_config_group)
 
         self.scrollArea.setWidget(self.scrollAreaWidgetContents)
@@ -263,6 +287,7 @@ class Config_Ui(object):
         self.danmu_on.stateChanged.connect(self.enable_danmu_config)
         self.audio_on.stateChanged.connect(self.enable_audio_config)
         self.answer_on.stateChanged.connect(self.enable_answer_config)
+        self.delay_time_radio_0.clicked.connect(self.enable_delay_custom)
         self.delay_time_radio_1.clicked.connect(self.enable_delay_custom)
         self.delay_time_radio_2.clicked.connect(self.enable_delay_custom)
         self.save.clicked.connect(functools.partial(self.save_config,dialog=Dialog))
@@ -275,31 +300,45 @@ class Config_Ui(object):
         # 启用自动弹幕详细配置Widget
         if self.danmu_on.isChecked():
             self.when_danmu_on.setEnabled(True)
-        else:   
+        else:
             self.when_danmu_on.setEnabled(False)
 
     def enable_audio_config(self):
         # 启用语言提醒详细配置Widget
         if self.audio_on.isChecked():
             self.when_audio_on.setEnabled(True)
-        else:   
+        else:
             self.when_audio_on.setEnabled(False)
-    
+
     def enable_answer_config(self):
         # 启用自动答题详细配置Widget
         if self.answer_on.isChecked():
             self.when_answer_on.setEnabled(True)
             self.llm_config_group.setEnabled(True)
-        else:   
+        else:
             self.when_answer_on.setEnabled(False)
             self.llm_config_group.setEnabled(False)
 
     def enable_delay_custom(self):
         # 启用自定义延迟详细配置Widget
-        if self.delay_time_radio_2.isChecked():
-            self.when_delay_time_2.setEnabled(True)
-        else:
-            self.when_delay_time_2.setEnabled(False)
+        self.when_delay_time_1.setEnabled(self.delay_time_radio_1.isChecked())
+        self.when_delay_time_2.setEnabled(self.delay_time_radio_2.isChecked())
+
+    def _ensure_answer_delay_config(self, config):
+        if "answer_config" not in config or not isinstance(config.get("answer_config"), dict):
+            config["answer_config"] = {}
+        answer_config = config["answer_config"]
+        if "answer_delay" not in answer_config or not isinstance(answer_config.get("answer_delay"), dict):
+            answer_config["answer_delay"] = {}
+        answer_delay = answer_config["answer_delay"]
+        if "custom" not in answer_delay or not isinstance(answer_delay.get("custom"), dict):
+            answer_delay["custom"] = {}
+        custom = answer_delay["custom"]
+        custom.setdefault("time", 0)
+        custom.setdefault("min", 5)
+        custom.setdefault("max", 20)
+        answer_delay.setdefault("type", 1)
+        return answer_delay
 
     def load_config(self, config):
         # 弹幕配置
@@ -317,12 +356,20 @@ class Config_Ui(object):
         self.network.setChecked(config["audio_config"]["audio_type"]["network_info"])
         # 答题配置
         self.answer_on.setChecked(config["auto_answer"])
-        if config["answer_config"]["answer_delay"]["type"] == 1:
+        answer_delay = self._ensure_answer_delay_config(config)
+        delay_type = int(answer_delay.get("type", 1))
+        custom_cfg = answer_delay.get("custom", {})
+        if delay_type == 0:
+            self.delay_time_radio_0.setChecked(True)
+        elif delay_type == 1:
             self.delay_time_radio_1.setChecked(True)
-        elif config["answer_config"]["answer_delay"]["type"] == 2:
+        elif delay_type == 2:
             self.delay_time_radio_2.setChecked(True)
-        self.delay_time_2_input.setValue(config["answer_config"]["answer_delay"]["custom"]["time"])
-        
+        self.delay_time_1_min_input.setValue(int(custom_cfg.get("min", 5) or 0))
+        self.delay_time_1_max_input.setValue(int(custom_cfg.get("max", 20) or 0))
+        self.delay_time_2_input.setValue(int(custom_cfg.get("time", 0) or 0))
+        self.enable_delay_custom()
+
         # LLM配置
         llm_cfg = config.get("llm_config", {})
         self.llm_api_key.setText(llm_cfg.get("api_key", ""))
@@ -335,10 +382,10 @@ class Config_Ui(object):
         self.llm_answer_timeout.setValue(int(llm_cfg.get("answer_timeout", 120)))
         self.llm_test_timeout.setValue(int(llm_cfg.get("test_timeout", 15)))
         self.llm_save_log.setChecked(bool(llm_cfg.get("save_log", True)))
-        
+
         self.auto_save_ppt.setChecked(config.get("auto_save_ppt", False))
         self.enable_devtools.setChecked(config.get("enable_devtools", False))
-        
+
         self.dialog_config = config
 
     def save_config(self, dialog):
@@ -358,12 +405,17 @@ class Config_Ui(object):
         config["audio_config"]["audio_type"]["network_info"] = self.network.isChecked()
         # 答题配置
         config["auto_answer"] = self.answer_on.isChecked()
-        if self.delay_time_radio_1.isChecked():
-            config["answer_config"]["answer_delay"]["type"] = 1
+        answer_delay = self._ensure_answer_delay_config(config)
+        if self.delay_time_radio_0.isChecked():
+            answer_delay["type"] = 0
+        elif self.delay_time_radio_1.isChecked():
+            answer_delay["type"] = 1
         elif self.delay_time_radio_2.isChecked():
-            config["answer_config"]["answer_delay"]["type"] = 2
-        config["answer_config"]["answer_delay"]["custom"]["time"] = self.delay_time_2_input.value()
-        
+            answer_delay["type"] = 2
+        answer_delay["custom"]["min"] = self.delay_time_1_min_input.value()
+        answer_delay["custom"]["max"] = self.delay_time_1_max_input.value()
+        answer_delay["custom"]["time"] = self.delay_time_2_input.value()
+
         # LLM配置
         if "llm_config" not in config:
             config["llm_config"] = {}
@@ -381,28 +433,28 @@ class Config_Ui(object):
         config["llm_config"]["answer_timeout"] = self.llm_answer_timeout.value()
         config["llm_config"]["test_timeout"] = self.llm_test_timeout.value()
         config["llm_config"]["save_log"] = self.llm_save_log.isChecked()
-        
+
         config["auto_save_ppt"] = self.auto_save_ppt.isChecked()
         config["enable_devtools"] = self.enable_devtools.isChecked()
-        
+
         # 保存
         config_path = get_config_path()
         with open(config_path,"w+") as f:
             json.dump(config,f)
         dialog.accept()
-    
+
     def test_llm_connection(self):
         if not LLMHandler:
             QtWidgets.QMessageBox.warning(None, "错误", "LLM 模块加载失败，请检查环境。")
             return
-            
+
         api_key = self.llm_api_key.text().strip()
         base_url = self.llm_base_url.text().strip()
         thinking_model = self.llm_thinking_model.text().strip()
         vl_model = self.llm_vl_model.text().strip()
         answer_timeout = self.llm_answer_timeout.value()
         test_timeout = self.llm_test_timeout.value()
-        
+
         if not api_key:
             QtWidgets.QMessageBox.warning(None, "提示", "请输入 API Key")
             return
@@ -412,7 +464,7 @@ class Config_Ui(object):
             return
         if not vl_model:
             vl_model = thinking_model
-            
+
         try:
             handler = LLMHandler(
                 api_key=api_key,
@@ -456,8 +508,10 @@ class Config_Ui(object):
         self.answer_config.setTitle(_translate("Dialog", "答题配置"))
         self.answer_on.setText(_translate("Dialog", "启用自动答题"))
         self.label_3.setText(_translate("Dialog", "答题延迟时长"))
-        self.delay_time_radio_1.setText(_translate("Dialog", "系统默认（随机决定时间）"))
-        self.delay_time_radio_2.setText(_translate("Dialog", "自定义（于收到题目n秒后自动回答）"))
+        self.delay_time_radio_0.setText(_translate("Dialog", "立即提交"))
+        self.delay_time_radio_1.setText(_translate("Dialog", "随机延迟范围（秒）"))
+        self.delay_time_1_dash.setText(_translate("Dialog", "-"))
+        self.delay_time_radio_2.setText(_translate("Dialog", "固定延迟（收到题目 n 秒后自动回答）"))
         self.label_2.setText(_translate("Dialog", "注：如果您采用自定义延迟时长，当延迟时长大于题目所给时限时，将按照系统默认算法重新计算延迟时长。"))
         self.llm_config_group.setTitle(_translate("Dialog", "LLM 配置"))
         self.llm_api_key_label.setText(_translate("Dialog", "API Key (如 sk-...)"))
@@ -468,7 +522,7 @@ class Config_Ui(object):
         self.llm_test_timeout_label.setText(_translate("Dialog", "连接测试读取超时（秒）"))
         self.llm_save_log.setText(_translate("Dialog", "保存 LLM 调用日志（logs/llm_*.jsonl）"))
         self.test_llm_btn.setText(_translate("Dialog", "测试 LLM 连接"))
-        
+
         self.other_config_group.setTitle(_translate("Dialog", "其他配置"))
         self.auto_save_ppt.setText(_translate("Dialog", "自动保存 PPT (保存至课程文件夹)"))
         self.enable_devtools.setText(_translate("Dialog", "启用 DevTools 记录器 (保存在 logs 文件夹)"))
